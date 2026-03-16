@@ -1,0 +1,130 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream background */
+    --background: 0.975 0.008 90;
+    --foreground: 0.2 0.025 245;
+
+    /* Cards: pure warm white */
+    --card: 0.995 0.004 95;
+    --card-foreground: 0.2 0.025 245;
+
+    --popover: 0.995 0.004 95;
+    --popover-foreground: 0.2 0.025 245;
+
+    /* Primary: sage teal */
+    --primary: 0.5 0.12 175;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: soft sage */
+    --secondary: 0.92 0.04 155;
+    --secondary-foreground: 0.28 0.06 170;
+
+    /* Muted: warm light gray */
+    --muted: 0.94 0.015 90;
+    --muted-foreground: 0.52 0.03 230;
+
+    /* Accent: warm amber */
+    --accent: 0.9 0.06 80;
+    --accent-foreground: 0.35 0.1 65;
+
+    --destructive: 0.55 0.18 22;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.88 0.02 90;
+    --input: 0.88 0.02 90;
+    --ring: 0.5 0.12 175;
+
+    --radius: 0.875rem;
+
+    /* Status colors */
+    --success: 0.55 0.15 145;
+    --success-bg: 0.95 0.06 145;
+    --warning: 0.6 0.13 230;
+    --warning-bg: 0.94 0.06 230;
+    --missed: 0.55 0.18 22;
+    --missed-bg: 0.96 0.06 22;
+
+    /* Chart */
+    --chart-1: 0.5 0.12 175;
+    --chart-2: 0.78 0.12 80;
+    --chart-3: 0.55 0.15 145;
+    --chart-4: 0.6 0.13 230;
+    --chart-5: 0.55 0.18 22;
+
+    /* Sidebar */
+    --sidebar: 0.97 0.01 90;
+    --sidebar-foreground: 0.2 0.025 245;
+    --sidebar-primary: 0.5 0.12 175;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.04 155;
+    --sidebar-accent-foreground: 0.28 0.06 170;
+    --sidebar-border: 0.88 0.02 90;
+    --sidebar-ring: 0.5 0.12 175;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    line-height: 1.2;
+  }
+}
+
+@layer utilities {
+  .status-taken {
+    background-color: oklch(var(--success-bg));
+    color: oklch(var(--success));
+    border-color: oklch(var(--success) / 0.3);
+  }
+  .status-upcoming {
+    background-color: oklch(var(--warning-bg));
+    color: oklch(var(--warning));
+    border-color: oklch(var(--warning) / 0.3);
+  }
+  .status-missed {
+    background-color: oklch(var(--missed-bg));
+    color: oklch(var(--missed));
+    border-color: oklch(var(--missed) / 0.3);
+  }
+  .pill-shape {
+    border-radius: 999px;
+  }
+  .tap-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
